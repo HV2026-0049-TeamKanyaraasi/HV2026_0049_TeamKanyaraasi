@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS sensors (
+  id SERIAL PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL,
+  location TEXT
+);
+
+CREATE TABLE IF NOT EXISTS readings (
+  id SERIAL PRIMARY KEY,
+  sensor_id INTEGER REFERENCES sensors(id),
+  timestamp TIMESTAMPTZ NOT NULL DEFAULT now(),
+  value DOUBLE PRECISION
+);

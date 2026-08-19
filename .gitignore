@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.db
+*.log
+logs/
+tmp/
+temporary/
+uploads/
+*_uploads/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Environment
+.env
+!.env.example
+
+# Editor
+.vscode/
+.idea/
+
+# Local runtime artifacts
+workspace_test_output.txt

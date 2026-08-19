@@ -1,0 +1,34 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: smartwater
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: smartwater
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+
+  mqtt:
+    image: eclipse-mosquitto:2.0
+    ports:
+      - '1883:1883'
+    volumes:
+      - ./mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  backend:
+    build: ./backend
+    depends_on:
+      - postgres
+      - mqtt
+    environment:
+      DATABASE_URL: postgresql://smartwater:changeme@postgres:5432/smartwater
+      MQTT_HOST: mqtt
+      MQTT_PORT: '1883'
+    ports:
+      - '8000:8000'
+
+volumes:
+  db-data:
